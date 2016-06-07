@@ -5,7 +5,7 @@ Search, it provides more clarified work flows and job roles. This clarification
 helps to avoid code confusion and makes each batch component approach maximum 
 to Java standard. The work flow of this index is described in 
 
-    $CLASSPATH/META_INF/batch-jobs/mass-index.xml.
+    $US/src/main/resources/META_INF/batch-jobs/mass-index.xml.
 
 For better understanding, here is a correspondent activity diagram:
 
@@ -14,21 +14,42 @@ For better understanding, here is a correspondent activity diagram:
 
 ## Chunk processing
 
-<!--     x         x         x         x         x         x         x      -->
 Inside the chunk `ProduceLuceneDoc`, there're many classes having different 
 roles but work together under the batch runtime. These classes are : 
 
-*  `LucenePartitionMapper`, which provides a partition plan to the batch 
-   runtime. So the number of partition is controlled by the mapper. There's
-   only one mapper in the step.
-*  `LucenePartitionReducer`, which is not used for instance.
-*  `LucenePartitionCollector`, which collects progress info from the 
-   `StepContext`, then gives them to anaylzer to further analyses. There're as 
-   much collectors as the number of partitions.
-*  `LucenePartitionAnalyzer`, which analyses (summarise) the collected progress
-   info from different partitions.
-*  `BatchItemReader`, which reads the IDs from `IndexingContext`
-*  `BatchItemProcessor`, which process the IDs into `AddLuceneWork`
-*  `BatchItemWriter`, which executes the `AddLuceneWork`s accumulated previously.
+Class | Scope
+:--- | :---
+`LucenePartitionMapper` | Step
+`LucenePartitionAnalyzer` | Step
+`LucenePartitionReducer` | Step
+`LucenePartitionCollector` | Partition
+`BatchItemReader` | Partition
+`BatchItemProcessor` | Partition
+`BatchItemWriter` | Partition
+
+There’re 1 reader, 1 processor, 1 writer, 1 step context and 1 collector inside
+a chunk. The entities are obtained using their IDs via JPA criteria builder, 
+then they are used to build lucene work. Item-reading and processing repeats N 
+times, then writer writes the N items together. In our case, the analyzer is
+similar to the Monitor. It summarize the written items.
+
+![mass indexer inside the chunk][diagram-2]
+
+
+## Import the database using csv
+
+_TODO: I can't upload the CSV for instance. My WiFi is not stable and the file
+is too big in this case (400MB+)_ 😢 
+
+## How to run
+
+You can open the application under Eclipse and run it in WildFly. The job can
+be launched via your browser : 
+
+    http://localhost:8080/us-address/batch
+
+It calls the session bean `BatchSession` to do it. And the index progress will
+be shown in the Eclipse console.
 
 [diagram-1]: https://raw.githubusercontent.com/mincong-h/gsoc-hsearch/master/img/diagram-massindexer-overview.png
+[diagram-2]: https://raw.githubusercontent.com/mincong-h/gsoc-hsearch/master/img/diagram-massindexer-chunk.png
