@@ -8,3 +8,5 @@ to Java standard. The work flow of this index is described in
     $CLASSPATH/META_INF/batch-jobs/mass-index.xml.
 
 For better understanding, here is a correspondent activity diagram:
+
+![mass indexer work flow overview](https://raw.githubusercontent.com/mincong-h/gsoc-hsearch/master/img/diagram-massindexer-overview.png)
