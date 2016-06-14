@@ -4,7 +4,7 @@ Create a database in your MySQL database :
 CREATE SCHEMA `gsoc_hsearch` DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci ;
 ```
 
-Create tables using the SQL dump script home path of the project _gsoc-hsearch_ : 
+Create tables using the SQL dump script in shell: 
 
 ```shell
 $ mysql -u username -p gsoc_hsearch < $GSOC_HSEARCH/src/main/resources/dump-no-data.sql
