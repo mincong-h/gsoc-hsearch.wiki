@@ -24,7 +24,7 @@ LOAD DATA LOCAL INFILE '$GSOC_HSEARCH/src/main/resources/yahoo-finance-rht.csv'
 Import data for table `address` using MySQL Workbench : 
 
 ```sql
-LOAD DATA LOCAL INFILE '$GSOC_HSEARCH/src/main/resources/aws-addresses-a-0-5m.csv'
+LOAD DATA LOCAL INFILE '$GOOGLE_DRIVE/GSoC/open-data-us-addresses/aws-addresses-a-0-5m.csv'
   INTO TABLE address
   FIELDS TERMINATED BY ',' ENCLOSED BY '"';
 ```
