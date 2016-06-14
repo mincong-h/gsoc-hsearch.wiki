@@ -20,3 +20,11 @@ LOAD DATA LOCAL INFILE '$GSOC_HSEARCH/src/main/resources/yahoo-finance-rht.csv'
   (`date`, `open`, `high`, `low`, `close`, `volume`, `adj_close`)
   SET company = 'RHT';
 ```
+
+Import data for table `address` using MySQL Workbench : 
+
+```sql
+LOAD DATA LOCAL INFILE '$GSOC_HSEARCH/src/main/resources/aws-addresses-a-0-5m.csv'
+  INTO TABLE address
+  FIELDS TERMINATED BY ',' ENCLOSED BY '"';
+```
