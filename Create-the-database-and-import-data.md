@@ -1,19 +1,19 @@
 Create a database in your MySQL database : 
 
 ```sql
-CREATE SCHEMA `gsoc_hsearch` DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci ;
+CREATE SCHEMA `gsoc` DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci ;
 ```
 
 Create tables using the SQL dump script in shell: 
 
 ```shell
-$ mysql -u username -p gsoc_hsearch < $GSOC_HSEARCH/src/main/resources/dump-no-data.sql
+$ mysql -u username -p gsoc < $GSOC_HSEARCH/src/main/resources/dump-no-data.sql
 ```
 
 Import data for table `stock` using MySQL Workbench : 
 
 ```sql
-LOAD DATA LOCAL INFILE '$GSOC_HSEARCH/src/main/resources/yahoo-finance-rht.csv'
+LOAD DATA LOCAL INFILE '$GSOC_HSEARCH/src/test/resources/yahoo-finance-rht.csv'
   INTO TABLE stock
   FIELDS TERMINATED BY ',' ENCLOSED BY ''
   IGNORE 1 LINES
